@@ -21,6 +21,17 @@ test_plan_2
 test_plan_3
 <img width="768" height="534" alt="Screenshot 2026-04-28 at 16 44 26" src="https://github.com/user-attachments/assets/749fae49-700c-4b20-a6ba-efaf63c76564" />
 
-# Conclusion
-Comparing the original and optimized JMeter logs shows a big improvement, especially for the /all-student endpoint. Before, this endpoint took about approximately 9,800 milliseconds (9.8 seconds) on average because of a serious N+1 query issue. After changing the repository to fetch all mappings with one database query, the response time dropped to around 960 milliseconds. This resulted in a 10x speedup and much less load on the database.
+# Optimized Performance Screenshots
+test_plan_1
+<img width="1288" height="876" alt="Screenshot 2026-04-28 at 18 11 50" src="https://github.com/user-attachments/assets/14461805-24ec-4c91-a7cb-8c374c0e7f2b" />
+<img width="768" height="534" alt="Screenshot 2026-04-28 at 18 02 29" src="https://github.com/user-attachments/assets/0f8bf1b1-c01e-4414-ac86-503041106c4c" />
+test_plan_2
+<img width="1288" height="876" alt="Screenshot 2026-04-28 at 18 12 03" src="https://github.com/user-attachments/assets/f4d797fc-20c7-446e-8b41-902571f1bc0e" />
+<img width="768" height="534" alt="Screenshot 2026-04-28 at 18 02 42" src="https://github.com/user-attachments/assets/83b65766-7369-47f7-8498-7e01401c50bd" />
+test_plan_3
+<img width="1288" height="876" alt="Screenshot 2026-04-28 at 18 12 15" src="https://github.com/user-attachments/assets/4e1ba207-4289-42c1-8dde-621bc17cb20c" />
+<img width="768" height="534" alt="Screenshot 2026-04-28 at 18 02 50" src="https://github.com/user-attachments/assets/f0743d19-db98-4f1d-989a-58aec9f39e82" />
+
+### Conclusion
+Comparing the original and optimized JMeter logs shows a big improvement, especially for the /all-student endpoint. Originally, this endpoint took an average of 26,046 milliseconds (over 26 seconds) to process requests due to the severe N+1 query bottleneck. After updating the repository to fetch all mappings in a single database query, the response time dropped to around 1,500 milliseconds (over 1.5 seconds). This resulted in achieving an approximately 17x speedup and vastly reducing the database load.
 The other two endpoints also improved after the Java-level changes. The /all-student-name endpoint’s response time went from about 62ms to 27ms by replacing slow string concatenation with a Stream-based StringBuilder. For the /highest-gpa endpoint, using native stream operations reduced the average response time from 29ms to 25ms. In general, switching from heavy loops to better SQL queries and memory handling met the performance goals and made the application much faster.
